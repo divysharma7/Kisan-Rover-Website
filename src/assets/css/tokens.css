@@ -1,0 +1,96 @@
+:root {
+  /* ── Colors: Primary Green ── */
+  --color-green-dark: #174f24;
+  --color-green-mid: #2a7a42;
+  --color-green-light: #3fa05a;
+  --color-green-hover: #236834;
+
+  /* ── Colors: Accent ── */
+  --color-amber: #f0a500;
+  --color-amber-light: #ffd166;
+  --color-amber-hover: #d99400;
+  --color-saffron: #d95c1a;
+
+  /* ── Colors: Neutral ── */
+  --color-bg-cream: #faf5ea;
+  --color-bg-white: #ffffff;
+  --color-text-dark: #1a1a1a;
+  --color-text-medium: #3d3d3d;
+  --color-text-light: #6b6b6b;
+  --color-border: #e0d4b8;
+  --color-border-light: #f0e8d6;
+
+  /* ── Colors: Semantic ── */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1ebe57;
+  --color-danger: #dc2626;
+  --color-info: #2563eb;
+
+  /* ── Typography ── */
+  --font-heading: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Hind', system-ui, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: clamp(1.625rem, 3.5vw, 2.625rem);
+  --text-5xl: clamp(1.75rem, 4vw, 3rem);
+  --text-stat: clamp(2rem, 4vw, 3.125rem);
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* ── Spacing ── */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-section: clamp(3rem, 6vw, 5rem);
+
+  /* ── Border Radius ── */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 100px;
+
+  /* ── Shadows ── */
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.07);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.11);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.16);
+
+  /* ── Motion ── */
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Z-index scale ── */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 500;
+  --z-modal: 1000;
+  --z-whatsapp: 900;
+
+  /* ── Layout ── */
+  --max-width: 1200px;
+  --nav-height: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
