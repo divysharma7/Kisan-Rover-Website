@@ -5,10 +5,10 @@
     <section class="section">
       <div class="container">
         <div class="gallery-filters">
-          <button v-for="cat in categories" :key="cat" class="filter-btn" :class="{ active: activeFilter === cat }" @click="activeFilter = cat">{{ cat }}</button>
+          <button type="button" v-for="cat in categories" :key="cat" class="filter-btn" :class="{ active: activeFilter === cat }" @click="activeFilter = cat">{{ cat }}</button>
         </div>
         <div class="gallery-grid">
-          <div v-for="(img, i) in filteredImages" :key="i" class="gallery-item" @click="openLightbox(i)">
+          <div v-for="img in filteredImages" :key="img.label" class="gallery-item" @click="openLightbox(img)">
             <img :src="img.src" :alt="img.label" class="gallery-img" />
             <div class="gallery-overlay">
               <span class="gallery-label">{{ img.label }}</span>
@@ -20,10 +20,10 @@
 
     <!-- Lightbox -->
     <Teleport to="body">
-      <div v-if="lightboxOpen" class="lightbox" @click.self="closeLightbox" @keyup.esc="closeLightbox">
-        <button class="lightbox-close" @click="closeLightbox">&times;</button>
-        <img :src="galleryImages[lightboxIndex].src" :alt="galleryImages[lightboxIndex].label" class="lightbox-img" />
-        <p class="lightbox-caption">{{ galleryImages[lightboxIndex].label }}</p>
+      <div v-if="lightboxOpen && lightboxImg" class="lightbox" @click.self="closeLightbox">
+        <button type="button" class="lightbox-close" aria-label="Close image viewer" @click="closeLightbox">&times;</button>
+        <img :src="lightboxImg.src" :alt="lightboxImg.label" class="lightbox-img" />
+        <p class="lightbox-caption">{{ lightboxImg.label }}</p>
       </div>
     </Teleport>
 
@@ -60,9 +60,9 @@ const filteredImages = computed(() => {
 })
 
 const lightboxOpen = ref(false)
-const lightboxIndex = ref(0)
+const lightboxImg = ref(null)
 
-const openLightbox = (i) => { lightboxIndex.value = i; lightboxOpen.value = true }
+const openLightbox = (img) => { lightboxImg.value = img; lightboxOpen.value = true }
 const closeLightbox = () => { lightboxOpen.value = false }
 
 const handleKey = (e) => { if (e.key === 'Escape') closeLightbox() }
