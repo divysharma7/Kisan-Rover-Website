@@ -51,7 +51,7 @@
               </div>
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Send Message</button>
-                <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp">WhatsApp पर Message करें</a>
+                <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp" @click="track('click:whatsapp', { location: 'contact_form' })">WhatsApp पर Message करें</a>
               </div>
             </form>
 
@@ -67,8 +67,8 @@
             <div class="sidebar-call">
               <h3>Call Us Directly</h3>
               <p>हमारी team सुबह 9 बजे से शाम 6 बजे तक available है</p>
-              <a :href="'tel:' + contactInfo.phone" class="sidebar-phone">{{ contactInfo.phone }}</a>
-              <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp" style="width: 100%; margin-top: var(--space-md);">WhatsApp</a>
+              <a :href="'tel:' + contactInfo.phone" class="sidebar-phone" @click="track('click:phone', { location: 'contact_sidebar' })">{{ contactInfo.phone }}</a>
+              <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp" style="width: 100%; margin-top: var(--space-md);" @click="track('click:whatsapp', { location: 'contact_sidebar' })">WhatsApp</a>
             </div>
 
             <div class="sidebar-reasons">
@@ -104,13 +104,23 @@ import { ref, reactive } from 'vue'
 import PageBanner from '@/components/common/PageBanner.vue'
 import CTASection from '@/components/common/CTASection.vue'
 import { contactInfo, footerLinks } from '@/data/navigation'
+import { useAnalytics } from '@/composables/useAnalytics'
 
+const { track } = useAnalytics()
 const serviceAreas = footerLinks.serviceAreas
 const submitted = ref(false)
 const form = reactive({ name: '', phone: '', state: '', product: '', message: '' })
 const states = ['Uttar Pradesh', 'Punjab', 'Haryana', 'Rajasthan', 'Madhya Pradesh', 'Bihar', 'Uttarakhand', 'Other']
 
-const handleSubmit = () => { submitted.value = true }
+// PII-safe payload: never include name, phone, or message body.
+const handleSubmit = () => {
+  track('form:contact_submit', {
+    state: form.state || 'unspecified',
+    product: form.product || 'unspecified',
+    has_message: Boolean(form.message && form.message.trim()),
+  })
+  submitted.value = true
+}
 
 const contactCards = [
   { icon: '📞', title: 'Call Us Now', description: '+91 98298 57728' },

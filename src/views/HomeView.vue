@@ -20,7 +20,7 @@
           :key="i"
           class="hero-dot"
           :class="{ active: currentSlide === i }"
-          @click="goToSlide(i)"
+          @click="onSlideDot(i)"
           :aria-label="'Slide ' + (i + 1)"
         ></button>
       </div>
@@ -28,8 +28,8 @@
         <h1 class="hero-title">Smart Agricultural Machines for Every Indian Farmer</h1>
         <p class="hero-subtitle">Solar + Battery Powered, Zero Fuel Costs, Maximum Productivity</p>
         <div class="hero-buttons">
-          <RouterLink to="/enquiry" class="btn btn-primary btn-lg">Get Free Consultation</RouterLink>
-          <RouterLink to="/products" class="btn btn-amber btn-lg">View Our Products</RouterLink>
+          <RouterLink to="/enquiry" class="btn btn-primary btn-lg" @click="track('click:enquiry_cta', { location: 'home_hero' })">Get Free Consultation</RouterLink>
+          <RouterLink to="/products" class="btn btn-amber btn-lg" @click="track('click:view_products', { location: 'home_hero' })">View Our Products</RouterLink>
         </div>
       </div>
     </section>
@@ -63,8 +63,8 @@
               <p class="product-name-hi">{{ product.nameHi }}</p>
               <p class="product-desc">{{ product.description }}</p>
               <div class="product-actions">
-                <RouterLink to="/enquiry" class="btn btn-primary btn-sm">Enquire Now</RouterLink>
-                <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp btn-sm">WhatsApp</a>
+                <RouterLink to="/enquiry" class="btn btn-primary btn-sm" @click="track('click:enquiry_cta', { location: 'home_product_card', product_name: product.name })">Enquire Now</RouterLink>
+                <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp btn-sm" @click="track('click:whatsapp', { location: 'home_product_card', product_name: product.name })">WhatsApp</a>
               </div>
             </div>
           </div>
@@ -120,7 +120,7 @@
           </div>
         </div>
         <div style="text-align: center; margin-top: var(--space-xl);">
-          <RouterLink to="/awards" class="btn btn-outline">View All Awards</RouterLink>
+          <RouterLink to="/awards" class="btn btn-outline" @click="track('click:view_all', { section: 'awards', location: 'home' })">View All Awards</RouterLink>
         </div>
       </div>
     </section>
@@ -137,7 +137,9 @@ import StatsBar from '@/components/common/StatsBar.vue'
 import CTASection from '@/components/common/CTASection.vue'
 import { products, awards, testimonials } from '@/data/products'
 import { contactInfo } from '@/data/navigation'
+import { useAnalytics } from '@/composables/useAnalytics'
 
+const { track } = useAnalytics()
 const heroImages = products.map(p => p.image)
 const currentSlide = ref(0)
 let slideTimer = null
@@ -145,6 +147,11 @@ let slideTimer = null
 const goToSlide = (i) => {
   currentSlide.value = i
   resetTimer()
+}
+
+const onSlideDot = (i) => {
+  track('hero:slide_change', { slide_index: i, method: 'dot' })
+  goToSlide(i)
 }
 
 const nextSlide = () => {

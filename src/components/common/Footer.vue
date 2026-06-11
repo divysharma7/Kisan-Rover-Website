@@ -9,17 +9,17 @@
           </div>
           <p class="footer-desc">Smart agricultural machines powered by solar + battery technology. Built for the Indian farmer, transforming farming since 2019.</p>
           <div class="footer-social">
-            <a href="#" aria-label="Instagram">IG</a>
-            <a href="#" aria-label="Facebook">FB</a>
-            <a href="#" aria-label="YouTube">YT</a>
-            <a href="#" aria-label="LinkedIn">LI</a>
+            <a href="#" aria-label="Instagram" @click="track('click:social', { platform: 'instagram', location: 'footer' })">IG</a>
+            <a href="#" aria-label="Facebook" @click="track('click:social', { platform: 'facebook', location: 'footer' })">FB</a>
+            <a href="#" aria-label="YouTube" @click="track('click:social', { platform: 'youtube', location: 'footer' })">YT</a>
+            <a href="#" aria-label="LinkedIn" @click="track('click:social', { platform: 'linkedin', location: 'footer' })">LI</a>
           </div>
         </div>
         <div class="footer-col">
           <h4 class="footer-heading">Quick Links</h4>
           <ul class="footer-links">
             <li v-for="link in footerLinks.quickLinks" :key="link.name">
-              <RouterLink :to="link.path">{{ link.name }}</RouterLink>
+              <RouterLink :to="link.path" @click="track('click:nav', { link_name: link.name, link_path: link.path, nav_type: 'footer' })">{{ link.name }}</RouterLink>
             </li>
           </ul>
         </div>
@@ -27,15 +27,15 @@
           <h4 class="footer-heading">Our Products</h4>
           <ul class="footer-links">
             <li v-for="link in footerLinks.products" :key="link.name">
-              <RouterLink :to="link.path">{{ link.name }}</RouterLink>
+              <RouterLink :to="link.path" @click="track('click:nav', { link_name: link.name, link_path: link.path, nav_type: 'footer_products' })">{{ link.name }}</RouterLink>
             </li>
           </ul>
         </div>
         <div class="footer-col">
           <h4 class="footer-heading">Contact Us</h4>
           <ul class="footer-links">
-            <li><a :href="'tel:' + contactInfo.phone">{{ contactInfo.phone }}</a></li>
-            <li><a :href="'mailto:' + contactInfo.email">{{ contactInfo.email }}</a></li>
+            <li><a :href="'tel:' + contactInfo.phone" @click="track('click:phone', { location: 'footer' })">{{ contactInfo.phone }}</a></li>
+            <li><a :href="'mailto:' + contactInfo.email" @click="track('click:email', { location: 'footer' })">{{ contactInfo.email }}</a></li>
             <li>North India Operations</li>
             <li>25+ Villages Served</li>
           </ul>
@@ -54,6 +54,8 @@
 
 <script setup>
 import { footerLinks, contactInfo } from '@/data/navigation'
+import { useAnalytics } from '@/composables/useAnalytics'
+const { track } = useAnalytics()
 const currentYear = new Date().getFullYear()
 </script>
 

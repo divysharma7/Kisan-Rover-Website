@@ -3,16 +3,18 @@
     <div class="container cta-inner">
       <h2 class="cta-title">Ready to Transform Your Farm?</h2>
       <p class="cta-subtitle">आज ही हमसे बात करें और अपनी खेती को स्मार्ट बनाएं</p>
-      <p class="cta-phone"><a :href="'tel:' + contactInfo.phone">{{ contactInfo.phone }}</a></p>
+      <p class="cta-phone"><a :href="'tel:' + contactInfo.phone" @click="track('click:phone', { location: 'cta_section' })">{{ contactInfo.phone }}</a></p>
       <div class="cta-buttons">
-        <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp">WhatsApp करें</a>
-        <RouterLink to="/enquiry" class="btn btn-amber">Free Enquiry</RouterLink>
+        <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp" @click="track('click:whatsapp', { location: 'cta_section' })">WhatsApp करें</a>
+        <RouterLink to="/enquiry" class="btn btn-amber" @click="track('click:enquiry_cta', { location: 'cta_section' })">Free Enquiry</RouterLink>
       </div>
     </div>
   </section>
 </template>
 <script setup>
 import { contactInfo } from '@/data/navigation'
+import { useAnalytics } from '@/composables/useAnalytics'
+const { track } = useAnalytics()
 </script>
 <style scoped>
 .cta-section { background: var(--color-green-dark); color: white; padding: var(--space-3xl) 0; }

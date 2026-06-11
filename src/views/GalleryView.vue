@@ -5,7 +5,7 @@
     <section class="section">
       <div class="container">
         <div class="gallery-filters">
-          <button type="button" v-for="cat in categories" :key="cat" class="filter-btn" :class="{ active: activeFilter === cat }" @click="activeFilter = cat">{{ cat }}</button>
+          <button type="button" v-for="cat in categories" :key="cat" class="filter-btn" :class="{ active: activeFilter === cat }" @click="onFilterClick(cat)">{{ cat }}</button>
         </div>
         <div class="gallery-grid">
           <div v-for="img in filteredImages" :key="img.label" class="gallery-item" @click="openLightbox(img)">
@@ -35,6 +35,8 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import PageBanner from '@/components/common/PageBanner.vue'
 import CTASection from '@/components/common/CTASection.vue'
+import { useAnalytics } from '@/composables/useAnalytics'
+const { track } = useAnalytics()
 
 const categories = ['All', 'Products', 'Events', 'Farms']
 const activeFilter = ref('All')
@@ -62,8 +64,21 @@ const filteredImages = computed(() => {
 const lightboxOpen = ref(false)
 const lightboxImg = ref(null)
 
-const openLightbox = (img) => { lightboxImg.value = img; lightboxOpen.value = true }
-const closeLightbox = () => { lightboxOpen.value = false }
+const onFilterClick = (cat) => {
+  if (activeFilter.value === cat) return
+  activeFilter.value = cat
+  track('gallery:filter', { category: cat })
+}
+
+const openLightbox = (img) => {
+  lightboxImg.value = img
+  lightboxOpen.value = true
+  track('gallery:image_open', { label: img.label, category: img.category })
+}
+const closeLightbox = () => {
+  if (lightboxImg.value) track('gallery:image_close', { label: lightboxImg.value.label })
+  lightboxOpen.value = false
+}
 
 const handleKey = (e) => { if (e.key === 'Escape') closeLightbox() }
 onMounted(() => window.addEventListener('keydown', handleKey))

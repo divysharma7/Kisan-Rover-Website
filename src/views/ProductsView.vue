@@ -29,8 +29,8 @@
               </ul>
 
               <div class="product-detail-actions">
-                <RouterLink to="/enquiry" class="btn btn-primary">Enquire Now</RouterLink>
-                <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp">WhatsApp करें</a>
+                <RouterLink to="/enquiry" class="btn btn-primary" @click="track('click:enquiry_cta', { location: 'product_detail', product_name: product.name, product_id: product.id })">Enquire Now</RouterLink>
+                <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp" @click="track('click:whatsapp', { location: 'product_detail', product_name: product.name, product_id: product.id })">WhatsApp करें</a>
               </div>
             </div>
           </div>
@@ -50,6 +50,8 @@ import StatsBar from '@/components/common/StatsBar.vue'
 import CTASection from '@/components/common/CTASection.vue'
 import { products } from '@/data/products'
 import { contactInfo } from '@/data/navigation'
+import { useAnalytics } from '@/composables/useAnalytics'
+const { track } = useAnalytics()
 </script>
 
 <style scoped>

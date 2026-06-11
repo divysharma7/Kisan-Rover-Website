@@ -71,7 +71,7 @@
             </div>
             <div class="form-actions full">
               <button type="submit" class="btn btn-primary" style="width:100%;">Submit Enquiry</button>
-              <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp" style="width:100%;">WhatsApp पर Direct Message</a>
+              <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp" style="width:100%;" @click="track('click:whatsapp', { location: 'enquiry_form' })">WhatsApp पर Direct Message</a>
             </div>
           </form>
 
@@ -89,7 +89,7 @@
             <h3>Prefer to Call?</h3>
             <p>Mon-Sat, 9 AM - 6 PM</p>
             <a :href="'tel:' + contactInfo.phone" class="sidebar-phone">{{ contactInfo.phone }}</a>
-            <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp" style="width:100%; margin-top: var(--space-md);">WhatsApp</a>
+            <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp" style="width:100%; margin-top: var(--space-md);" @click="track('click:whatsapp', { location: 'enquiry_success' })">WhatsApp</a>
           </div>
 
           <div class="sidebar-reasons">
@@ -117,7 +117,9 @@ import { ref, reactive } from 'vue'
 import PageBanner from '@/components/common/PageBanner.vue'
 import CTASection from '@/components/common/CTASection.vue'
 import { contactInfo } from '@/data/navigation'
+import { useAnalytics } from '@/composables/useAnalytics'
 
+const { track } = useAnalytics()
 const submitted = ref(false)
 const form = reactive({ name: '', phone: '', state: '', district: '', village: '', farmSize: '', product: '', crop: '', source: '', message: '' })
 
@@ -126,7 +128,18 @@ const farmSizes = ['Less than 1 acre', '1-3 acres', '3-5 acres', '5-10 acres', '
 const crops = ['Wheat / गेहूं', 'Rice / चावल', 'Sugarcane / गन्ना', 'Cotton / कपास', 'Mustard / सरसों', 'Vegetables / सब्जियाँ', 'Other']
 const sources = ['WhatsApp', 'YouTube', 'Facebook/Instagram', 'Newspaper/TV', 'Friend/Farmer', 'Other']
 
-const handleSubmit = () => { submitted.value = true }
+// PII-safe payload: never include name, phone, village, district, or message body.
+const handleSubmit = () => {
+  track('form:enquiry_submit', {
+    state: form.state || 'unspecified',
+    farm_size: form.farmSize || 'unspecified',
+    product: form.product || 'unspecified',
+    crop: form.crop || 'unspecified',
+    source: form.source || 'unspecified',
+    has_message: Boolean(form.message && form.message.trim()),
+  })
+  submitted.value = true
+}
 
 const reasons = [
   { icon: '🆓', title: 'Completely Free', description: 'No cost, no obligation' },

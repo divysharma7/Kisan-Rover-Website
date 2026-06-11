@@ -3,41 +3,41 @@
     <div class="nav-top">
       <div class="container nav-top-inner">
         <div class="nav-contact">
-          <a :href="'tel:' + contactInfo.phone" class="nav-contact-item">{{ contactInfo.phone }}</a>
-          <a :href="'mailto:' + contactInfo.email" class="nav-contact-item">{{ contactInfo.email }}</a>
+          <a :href="'tel:' + contactInfo.phone" class="nav-contact-item" @click="track('click:phone', { location: 'nav_top_bar' })">{{ contactInfo.phone }}</a>
+          <a :href="'mailto:' + contactInfo.email" class="nav-contact-item" @click="track('click:email', { location: 'nav_top_bar' })">{{ contactInfo.email }}</a>
         </div>
         <div class="nav-social">
-          <a href="#" aria-label="Instagram">IG</a>
-          <a href="#" aria-label="Facebook">FB</a>
-          <a href="#" aria-label="YouTube">YT</a>
-          <a href="#" aria-label="LinkedIn">LI</a>
+          <a href="#" aria-label="Instagram" @click="track('click:social', { platform: 'instagram', location: 'nav_top_bar' })">IG</a>
+          <a href="#" aria-label="Facebook" @click="track('click:social', { platform: 'facebook', location: 'nav_top_bar' })">FB</a>
+          <a href="#" aria-label="YouTube" @click="track('click:social', { platform: 'youtube', location: 'nav_top_bar' })">YT</a>
+          <a href="#" aria-label="LinkedIn" @click="track('click:social', { platform: 'linkedin', location: 'nav_top_bar' })">LI</a>
         </div>
       </div>
     </div>
     <nav class="nav-main" :class="{ scrolled: isScrolled }">
       <div class="container nav-main-inner">
-        <RouterLink to="/" class="nav-logo">
+        <RouterLink to="/" class="nav-logo" @click="track('click:logo', { location: 'navbar' })">
           <img src="/Kisan.webp" alt="Kisan Rover" class="nav-logo-img" />
           <span class="nav-logo-text">Kisan Rover</span>
         </RouterLink>
         <ul class="nav-links" :class="{ open: mobileOpen }">
           <li v-for="link in navLinks" :key="link.name" class="nav-item" :class="{ 'has-dropdown': link.children }">
-            <RouterLink :to="link.path" class="nav-link" :class="{ active: isActive(link.path) }" @click="mobileOpen = false">
+            <RouterLink :to="link.path" class="nav-link" :class="{ active: isActive(link.path) }" @click="onNavLinkClick(link)">
               {{ link.name }}
               <span v-if="link.children" class="dropdown-arrow">&#9662;</span>
             </RouterLink>
             <ul v-if="link.children" class="dropdown">
               <li v-for="child in link.children" :key="child.name">
-                <RouterLink :to="child.path" class="dropdown-link" @click="mobileOpen = false">{{ child.name }}</RouterLink>
+                <RouterLink :to="child.path" class="dropdown-link" @click="onDropdownClick(child)">{{ child.name }}</RouterLink>
               </li>
             </ul>
           </li>
         </ul>
         <div class="nav-actions">
-          <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp btn-sm">WhatsApp</a>
-          <RouterLink to="/enquiry" class="btn btn-amber btn-sm">Free Enquiry</RouterLink>
+          <a :href="contactInfo.whatsappUrl" target="_blank" class="btn btn-whatsapp btn-sm" @click="track('click:whatsapp', { location: 'navbar' })">WhatsApp</a>
+          <RouterLink to="/enquiry" class="btn btn-amber btn-sm" @click="track('click:enquiry_cta', { location: 'navbar' })">Free Enquiry</RouterLink>
         </div>
-        <button class="hamburger" :class="{ open: mobileOpen }" @click="mobileOpen = !mobileOpen" aria-label="Toggle menu">
+        <button class="hamburger" :class="{ open: mobileOpen }" @click="toggleMobileMenu" aria-label="Toggle menu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -49,14 +49,32 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { navLinks, contactInfo } from '@/data/navigation'
+import { useAnalytics } from '@/composables/useAnalytics'
 
 const route = useRoute()
+const { track } = useAnalytics()
 const mobileOpen = ref(false)
 const isScrolled = ref(false)
 
 const isActive = (path) => {
   if (path === '/') return route.path === '/'
   return route.path.startsWith(path)
+}
+
+const onNavLinkClick = (link) => {
+  const navType = mobileOpen.value ? 'mobile' : 'desktop'
+  track('click:nav', { link_name: link.name, link_path: link.path, nav_type: navType })
+  mobileOpen.value = false
+}
+
+const onDropdownClick = (child) => {
+  track('click:nav', { link_name: child.name, link_path: child.path, nav_type: 'dropdown' })
+  mobileOpen.value = false
+}
+
+const toggleMobileMenu = () => {
+  mobileOpen.value = !mobileOpen.value
+  track('click:mobile_menu', { action: mobileOpen.value ? 'open' : 'close' })
 }
 
 const handleScroll = () => { isScrolled.value = window.scrollY > 20 }
